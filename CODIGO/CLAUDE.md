@@ -114,7 +114,7 @@ Las preguntas son **las mismas**. Cambia la presentación.
 
 ## 12. Módulo de IA (asignatura)
 
-Añadido para el trabajo final de Inteligencia Artificial (UPSA). Todo en la rama `ia-asignatura`. Los entregables (anteproyecto, memoria, uso de IA, guion y el cuaderno con sus datos) están en `../ENTREGA_IA/`; el registro del trabajo, en `docs/PROGRESO_IA.md`.
+Añadido para el trabajo final de Inteligencia Artificial (UPSA). Todo en la rama `ia-asignatura`. Los entregables (anteproyecto, memoria en PDF y el cuaderno con sus datos) están en `../ENTREGA_IA/`.
 
 - **Qué es:** aprendizaje automático visto en clase, entrenado y evaluado por el equipo, que **se usa en la app**. El motor DINA + Bayes + EIG de la sección 5 se mantiene sin cambios.
 - **Técnicas permitidas (lista cerrada):** LDA de Fisher, regresión logística, SVM lineal y RBF, KNN, MLP, redes RBF, Random Forest, redes densas (Keras, solo si aporta), Naive Bayes, redes bayesianas (inferencia y aprendizaje de parámetros), k-medias, mixturas, cluster jerárquico; validación cruzada, sesgo-varianza, curvas de aprendizaje. Librerías: numpy, pandas, matplotlib, scikit-learn. **Prohibido:** LLMs, APIs externas, modelos preentrenados, PyTorch, XGBoost/LightGBM.

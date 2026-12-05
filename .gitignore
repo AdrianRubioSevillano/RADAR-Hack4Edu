@@ -4,3 +4,5 @@ dist/
 .venv/
 __pycache__/
 .ipynb_checkpoints/
+ENTREGA_IA/cuaderno/figuras/
+ENTREGA_IA/cuaderno/resultados/

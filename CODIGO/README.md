@@ -26,7 +26,7 @@ npm run build && npm run preview
 
 Otros comandos: `npm test`, `npm run muestras` (genera `docs/MUESTRA_PREGUNTAS.md`), `npm run e2e` y `npm run capturas` (estos dos usan Chrome y `npm run preview`).
 
-La demo trae una clase de Ciclo II con 20 alumnos simulados y 3 sin empezar. El recorrido para el jurado está en [docs/GUION_DEMO_5MIN.md](docs/GUION_DEMO_5MIN.md).
+La demo trae una clase de Ciclo II con 20 alumnos simulados y 3 sin empezar.
 
 ## Cómo funciona
 
@@ -41,7 +41,7 @@ Trabajo final de la asignatura de Inteligencia Artificial (UPSA). Además del mo
 
 - **Semáforo con segunda opinión:** una regresión logística aprendida de datos revisa cada resultado de los tests de tema. Si no coincide con el motor bayesiano, el color queda en 🟡.
 - **Grupos por k-medias:** los grupos de "Mi clase" se forman con k-medias (2 a 4 grupos, elegidos por silueta).
-- El cuaderno `../ENTREGA_IA/cuaderno/RADAR_IA.ipynb` compara 8 técnicas vistas en clase con el motor bayesiano, analiza sesgo y varianza, aprende los parámetros de la red bayesiana y estudia el cluster de alumnos. La memoria está en [docs/ia/MEMORIA_TRABAJO_IA.md](docs/ia/MEMORIA_TRABAJO_IA.md).
+- El cuaderno `../ENTREGA_IA/cuaderno/RADAR_IA.ipynb` compara 8 técnicas vistas en clase con el motor bayesiano, analiza sesgo y varianza, aprende los parámetros de la red bayesiana y estudia el cluster de alumnos. La memoria está en [../ENTREGA_IA/2_Memoria.pdf](../ENTREGA_IA/2_Memoria.pdf).
 
 Cómo reproducirlo:
 
@@ -70,11 +70,10 @@ El profesor activa las ayudas por alumno, y se pueden combinar. Solo se guardan 
 - **Sin calibrar:** umbrales, slip, guess, ε y la transición de aprendizaje son supuestos, no medidas. No se ha probado con alumnos reales, ni demuestra mejora educativa.
 - **PIN local:** sin servidor, protege de forma sencilla pero no es seguridad fuerte. Los datos solo están en ese dispositivo y se pierden si se borra el navegador.
 - **Temario:** propuesta internacional basada en marcos de UNESCO-UIS y UNICEF, no el currículo oficial de ningún país.
-- **Contenido:** solo en español. Pendiente de revisión por docentes; empieza por `docs/MUESTRA_PREGUNTAS.md`.
+- **Contenido:** solo en español. Pendiente de revisión por docentes.
 - **Voz:** depende de que el dispositivo tenga una voz en español. Si no, el botón se oculta.
 - **Sin conexión:** la app debe abrirse una vez con red para quedar instalada.
 
-Las decisiones de diseño están en [docs/DECISIONES_V2.md](docs/DECISIONES_V2.md).
 
 ## Volver a la versión anterior
 

@@ -13,13 +13,10 @@ RADAR-Hack4Edu/
 ├── ENTREGA_IA/                 ← todo lo que se entrega en la asignatura de IA
 │   ├── 1_Anteproyecto.md
 │   ├── 2_Memoria.pdf           (la memoria lista para entregar, 10 páginas)
-│   ├── capturas/               (capturas de la app que salen en la memoria)
 │   └── cuaderno/
 │       ├── RADAR_IA.ipynb      (cuaderno Jupyter que se entrega)
 │       ├── requirements.txt
-│       ├── datos/              (alumnos simulados que usa el cuaderno)
-│       ├── figuras/            (gráficas para la memoria)
-│       └── resultados/         (tablas con las cifras)
+│       └── datos/              (alumnos simulados que usa el cuaderno)
 │
 └── CODIGO/                     ← la app RADAR
     ├── README.md               (cómo ejecutarla)
@@ -28,7 +25,7 @@ RADAR-Hack4Edu/
     ├── tests/
     ├── scripts/
     ├── public/
-    └── docs/                   (temario, guion de la demo del hackatón, capturas y muestras de preguntas)
+    └── docs/                   (temario y glosario de guaraní)
 ```
 
 ## Arrancar la app
