@@ -4,7 +4,10 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+// En Mac se usa la ruta de siempre; en otros sistemas, CHROME=/ruta/a/chrome npm run e2e.
+const CHROME = process.env["CHROME"] ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+// Como root (contenedores), Chrome exige --no-sandbox.
+const EXTRA = process.getuid?.() === 0 ? ["--no-sandbox"] : [];
 const PORT = 9347;
 
 export class Page {
@@ -60,7 +63,7 @@ export class Page {
 
 export async function withChrome(run: (page: Page) => Promise<void>): Promise<void> {
   const profile = mkdtempSync(join(tmpdir(), "radar-chrome-"));
-  const chrome = spawn(CHROME, [`--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, "--headless=new", "--no-first-run", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
+  const chrome = spawn(CHROME, [`--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, "--headless=new", "--no-first-run", "--hide-scrollbars", ...EXTRA, "about:blank"], { stdio: "ignore" });
   try {
     let target: { webSocketDebuggerUrl: string } | undefined;
     for (let i = 0; i < 40 && target === undefined; i++) {
