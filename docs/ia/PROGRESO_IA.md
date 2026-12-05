@@ -50,12 +50,56 @@ Rama: `ia-asignatura`. Si se pierde el contexto, retomar desde aquí.
 - [x] e2e 41/41 y capturas (42 pantallas, 0 incumplimientos de axe) con `CHROME=/usr/bin/google-chrome`
 
 ### Fase 4 — Documentación
-- [ ] `docs/ia/MEMORIA_TRABAJO_IA.md`
-- [ ] `docs/ia/ANTEPROYECTO.md`
-- [ ] `docs/ia/USO_DE_IA.md`
-- [ ] `docs/ia/GUION_PRESENTACION.md`
-- [ ] README y CLAUDE.md §12
+- [x] `docs/ia/MEMORIA_TRABAJO_IA.md`
+- [x] `docs/ia/ANTEPROYECTO.md`
+- [x] `docs/ia/USO_DE_IA.md` (con huecos `[COMPLETAR POR EL EQUIPO]`)
+- [x] `docs/ia/GUION_PRESENTACION.md`
+- [x] README y CLAUDE.md §12
 
 ### Cierre
-- [ ] Todos los comandos en verde
-- [ ] Push de `ia-asignatura` y resumen final
+- [x] Todos los comandos en verde (última pasada completa, ver resumen)
+- [x] Push de `ia-asignatura` y resumen final
+
+## Resumen final
+
+**Qué se ha hecho.** En la rama `ia-asignatura` (sin tocar `main`):
+- `npm run dataset`: 4.000 alumnos simulados con el motor y las preguntas reales, 5 perfiles (ordenado, sin orden, parcial, cansado, al azar). 15.899 ejemplos de entrenamiento y 3.704 de prueba, separados por alumno. Determinista.
+- `ia/RADAR_IA.ipynb`: problema, datos, sintéticos 2D, 8 clasificadores con validación cruzada agrupada, comparación con el motor bayesiano, sesgo-varianza, aprendizaje de *slip*/*guess*, cluster (k-medias, aglomerativo, mixturas) y exportación del modelo. Se ejecuta entero en ≈ 3 min, con salidas guardadas; 11 figuras en `ia/figuras/` y 8 tablas en `ia/resultados/`.
+- App: semáforo con segunda opinión (regresión logística en TypeScript) y grupos de "Mi clase" por k-medias con silueta. Nada técnico en pantalla.
+- Documentación: memoria, anteproyecto, uso de IA, guion, README y CLAUDE.md §12.
+
+**Resultados principales** (conjunto de prueba, 3.704 subhabilidades de 750 alumnos):
+
+| Método | Acierto | Sensibilidad "no domina" |
+|---|---|---|
+| MLP | 0,894 | 0,907 |
+| Motor bayesiano actual (umbral 0,5) | 0,894 | **0,921** |
+| Random Forest | 0,894 | 0,908 |
+| SVM RBF | 0,893 | 0,904 |
+| Regresión logística (la de la app) | 0,893 | 0,901 |
+| SVM lineal | 0,889 | 0,900 |
+| KNN | 0,888 | 0,892 |
+| LDA de Fisher | 0,887 | 0,902 |
+| Naive Bayes | 0,882 | 0,889 |
+
+- El motor bayesiano **no pierde**: empata en acierto y es el que mejor detecta a los que no dominan.
+- Semáforo con segunda opinión: acierto en los colores decididos 0,908 → 0,920; no dominan que salen en verde 119 → 105; amarillo 5,0 % → 8,1 %.
+- *slip*/*guess* aprendidos más altos que los supuestos; con ellos se escapan más alumnos (119 → 141 en verde), así que la app mantiene los supuestos.
+- Cluster: silueta baja (≈ 0,17): no hay grupos naturales marcados. k-medias da 2–4 grupos por clase y se parece algo más a la verdad que las reglas (ARI 0,085 frente a 0,024).
+
+**Comprobaciones de la última pasada:** `npm run typecheck` OK · `npm test` 25 archivos, 1.567 tests OK (21 nuevos de ML) · `npm run build` OK · `npm run dataset` sin cambios en los CSV · cuaderno ejecutado sin errores y con `modelo.json`, fixture y tablas idénticos · `npm run e2e` 41/41 · `npm run capturas` 42 pantallas, 0 incumplimientos de accesibilidad (e2e y capturas con `CHROME=/usr/bin/google-chrome`).
+
+**Pendiente o dudoso:**
+- Guaraní: la nota de los grupos (`clase.gruposNota`) y la línea de "Acerca" no se han traducido al guaraní; `gn.ts` conserva el texto anterior ("cada alumno está en el grupo de lo que más necesita"), que con k-medias ya no es exacto.
+- Los perfiles de alumno, sus porcentajes y los parámetros "reales" de la simulación son decisiones nuestras (SUPUESTO). Las conclusiones dependen de ellos.
+- La segunda opinión pasa algunos rojos a amarillo (no dominan en rojo: 90,0 % → 87,7 %): esos alumnos no reciben práctica automática. Hay que decidir si se acepta este equilibrio.
+- `docs/capturas-v2/` se regeneró en Linux: la tipografía puede verse algo distinta de las del Mac. Si preferís las vuestras, regeneradlas con `npm run capturas`.
+- El cuaderno guarda unos 1,2 MB de salidas (gráficas incrustadas).
+
+**Qué revisar a mano antes de entregar:**
+1. Leer el cuaderno entero y la memoria comprobando que cada cifra coincide con las salidas (deberían, pero es vuestra firma).
+2. Rellenar los huecos `[COMPLETAR POR EL EQUIPO]` de `docs/ia/USO_DE_IA.md` y revisar el reparto de tareas de `docs/ia/ANTEPROYECTO.md` (está marcado como propuesta).
+3. Confirmar con el profesor que las técnicas usadas encajan con su lista (sobre todo: ARI para validar el cluster, mixturas gaussianas).
+4. Pasar la memoria a PDF y comprobar que no pasa de 15 páginas (con figuras puede quedar justa: se pueden quitar las matrices de confusión o las curvas de complejidad).
+5. Revisar en la app, en una tablet, la pantalla "Mi clase" con la demo (dos grupos: "Cambio sencillo" y "Llevando").
+6. Decidir si se hace merge a `main` (no se ha hecho).
