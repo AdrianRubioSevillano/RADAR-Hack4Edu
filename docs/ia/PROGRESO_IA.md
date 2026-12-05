@@ -15,6 +15,12 @@ Rama: `ia-asignatura`. Si se pierde el contexto, retomar desde aquí.
 - **Cuaderno:** se genera con un script auxiliar que no está en el repo; a partir de ahora se edita el `.ipynb` directamente. Sin scipy (no está en la lista): sin dendrograma; el scatter 2D usa dos ejes interpretables (p media en números / lectura) en vez de PCA, que no se ha visto.
 - **Modelo para la app:** regla fijada antes de mirar la prueba: MLP solo si gana a la regresión logística en > 1 punto de VC. Ganó por 0,24 → regresión logística.
 
+- **Dónde se aplica la segunda opinión:** en el resultado de los tests de tema que usa la app (refuerzos, cuadrícula, detalle del alumno y "Mañana explica primero"). El "superado" del mini-test sigue siendo solo bayesiano, porque incluye la transición de aprendizaje que el modelo no ve. Como la regla solo convierte en amarillo, nunca crea rojos nuevos.
+- **Grupos:** k-medias solo sobre los evaluados con algún rojo (los demás, "Van bien"; sin respuestas, no cuentan). Vector = p de cada subhabilidad que aparezca; si un alumno no la tiene, 0,5. Grupos con el mismo nombre se juntan. "Mañana explica primero…" sigue por reglas (contando rojos, ya con el semáforo combinado).
+- **Textos:** cambiada la nota de los grupos (es, fr) porque con k-medias ya no es exacto decir "cada alumno está en el grupo de lo que más necesita". El guaraní (`src/i18n/gn.ts`) NO se ha tocado: no sabemos escribirlo con garantías. Pendiente de revisión.
+- **Demo:** no hizo falta cambiarla. Salen 2 grupos (Cambio sencillo, 13; Llevando, 5), 2 que van bien y 3 sin test; la segunda opinión cambia 3 de 180 celdas.
+- **Capturas:** `npm run capturas` regeneró `docs/capturas-v2/` en Linux (las fuentes pueden verse algo distintas que en Mac).
+
 ## Checklist
 
 ### Fase 0 — Preparación
@@ -35,12 +41,13 @@ Rama: `ia-asignatura`. Si se pierde el contexto, retomar desde aquí.
 - [x] `src/core/ml/modelo.json` (regresión logística, elegida por la regla de VC) y `tests/core/ml_fixture.json`
 
 ### Fase 3 — Integración en la app
-- [ ] Inferencia del modelo en TS
-- [ ] k-medias con semilla + silueta
-- [ ] Semáforo combinado (segunda opinión), desactivable
-- [ ] Grupos por k-medias en la pantalla del profesor
-- [ ] `tests/core/ml.test.ts`
-- [ ] Línea sencilla en "Acerca"
+- [x] Inferencia del modelo en TS (`src/core/ml/modelo.ts`, red densa genérica: sirve para logística o MLP)
+- [x] k-medias con semilla + silueta (`src/core/ml/kmedias.ts`)
+- [x] Semáforo combinado (segunda opinión), desactivable con `SEGUNDA_OPINION` (`src/core/ml/segundaOpinion.ts`)
+- [x] Grupos por k-medias en la pantalla del profesor, desactivable con `GRUPOS_POR_CLUSTER` (`src/core/ml/grupos.ts`)
+- [x] `tests/core/ml.test.ts` (21 tests)
+- [x] Línea sencilla en "Acerca" (es y fr)
+- [x] e2e 41/41 y capturas (42 pantallas, 0 incumplimientos de axe) con `CHROME=/usr/bin/google-chrome`
 
 ### Fase 4 — Documentación
 - [ ] `docs/ia/MEMORIA_TRABAJO_IA.md`

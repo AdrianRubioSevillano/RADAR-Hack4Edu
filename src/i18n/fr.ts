@@ -31,7 +31,7 @@ export const fr: Diccionario = {
   "acerca.p1": "RADAR repère quelle partie de chaque thème est difficile pour chaque élève du primaire et lui donne des exercices pour cette partie. Il marche sans internet et s'adapte aux élèves avec dyslexie, TDAH, basse vision ou déficience auditive.",
   "acerca.p2": "Les niveaux Cycle I à VI correspondent aux six années de l'école primaire. On parle de cycles parce que l'enseignement est organisé ainsi dans beaucoup de pays où travaille ProFuturo.",
   "acerca.notaTitulo": "Une note honnête",
-  "acerca.nota": "RADAR donne une orientation à l'enseignant, pas une note ni un diagnostic. Ses réglages n'ont pas encore été vérifiés avec de vrais élèves, et le programme est une proposition internationale, pas le programme officiel d'un pays. Le PIN protège la tablette de façon simple, mais ce n'est pas une sécurité forte. Tout est gardé uniquement sur cet appareil.",
+  "acerca.nota": "RADAR combine un modèle probabiliste et un modèle appris à partir de données. Il donne une orientation à l'enseignant, pas une note ni un diagnostic. Ses réglages n'ont pas encore été vérifiés avec de vrais élèves, et le programme est une proposition internationale, pas le programme officiel d'un pays. Le PIN protège la tablette de façon simple, mais ce n'est pas une sécurité forte. Tout est gardé uniquement sur cet appareil.",
   "acerca.creado": "Créé pour Hack4Edu 2026.",
 
   // ---------- PIN ----------
@@ -53,7 +53,7 @@ export const fr: Diccionario = {
   "clase.manana": "Demain, explique d'abord :",
   "clase.mananaTexto": "Thème : {tema}. {rojos} élèves sur les {evaluados} qui ont fait des tests en ont besoin.",
   "clase.grupos": "Groupes de travail",
-  "clase.gruposNota": "Chaque élève est dans le groupe de ce dont il a le plus besoin.",
+  "clase.gruposNota": "Les élèves qui ont des difficultés semblables sont ensemble. Chaque groupe porte le nom de ce qui lui coûte le plus.",
   "clase.vanBien": "Ça va bien",
   "clase.sinTest": "Aucun test fait pour l'instant",
   "clase.toda": "Toute la classe",

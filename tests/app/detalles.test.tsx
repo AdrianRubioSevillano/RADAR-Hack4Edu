@@ -96,7 +96,7 @@ describe("títulos de pestaña", () => {
 
 describe("detalles de interfaz", () => {
   it("Mi clase explica cómo se forman los grupos", () => {
-    expect(texto(pintar("#/profesor", demo, true))).toContain("Cada alumno aparece en el grupo de lo que más necesita.");
+    expect(texto(pintar("#/profesor", demo, true))).toContain("Juntamos a los alumnos con dificultades parecidas. Cada grupo lleva el nombre de lo que más le cuesta.");
   });
 
   it("en alto contraste, Escuchar tiene borde y texto negros", () => {

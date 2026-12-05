@@ -3,6 +3,7 @@
 import { aplicarMiniTest, iniciarTest, responder, resultado, siguienteItem, testTerminado, type EstadoTest, type ResultadoHabilidad } from "../core/test.ts";
 import { recomendar, type EstadoAlumno, type EstadoSubhabilidad, type Recomendacion } from "../core/recomendacion.ts";
 import { derivarSemilla } from "../core/rng.ts";
+import { colorCombinado, dominaSegunModelo, GRUPOS_POR_CLUSTER, gruposPorCluster } from "../core/ml/index.ts";
 import type { Color } from "../core/tipos.ts";
 import { bancoDeTest, indiceHabilidad, itemDe, miniTest, paqueteDePractica, subhabilidadDe } from "../content/bancos.ts";
 import { SUBHABILIDADES, subhabilidadPorId } from "../content/temario.ts";
@@ -79,6 +80,16 @@ function definicion(testId: string): DefinicionTest {
   return test;
 }
 
+// Resultado de un test tal y como lo usa la app. En los tests de tema, el modelo
+// aprendido (core/ml) da una segunda opinión: si no coincide con el motor bayesiano, el
+// color queda en amarillo. Los de repaso y final usan solo el motor bayesiano, porque
+// el modelo se entrenó con tests de tema.
+function resultadoDe(intento: Intento, test: DefinicionTest): readonly ResultadoHabilidad[] {
+  const base = resultado(intento.estado);
+  if (test.tipo !== "tema") return base;
+  return base.map((r) => ({ ...r, color: colorCombinado(r.color, dominaSegunModelo(intento.estado, r.habilidad)) }));
+}
+
 // ---------- Tests del alumno ----------
 export type EstadoAsignacion = "pendiente" | "enCurso" | "hecho";
 
@@ -146,7 +157,7 @@ function subhabilidadMasDebil(intento: Intento, test: DefinicionTest, habilidad:
 }
 
 function refuerzosDe(intento: Intento, test: DefinicionTest): Readonly<Record<string, Refuerzo>> {
-  const entradas = resultado(intento.estado)
+  const entradas = resultadoDe(intento, test)
     .filter((r) => r.color === "rojo")
     .map((r): [string, Refuerzo] => {
       const subhabilidad = subhabilidadMasDebil(intento, test, r.habilidad);
@@ -247,7 +258,7 @@ export function estadoDeAlumno(clase: Clase, alumnoId: string): EstadoAlumno {
   const intentos = intentosTerminados(clase, alumnoId);
   for (const intento of intentos) {
     const test = definicion(intento.testId);
-    for (const r of resultado(intento.estado)) {
+    for (const r of resultadoDe(intento, test)) {
       const subs = test.tipo === "tema" ? (test.habilidades[r.habilidad]?.subhabilidades ?? []) : r.color === "rojo" ? [subhabilidadMasDebil(intento, test, r.habilidad)] : [];
       for (const sub of subs) porSub.set(sub, { subhabilidad: sub, orden: ORDEN_SUB.get(sub) ?? 0, p: r.p, color: r.color });
     }
@@ -255,8 +266,12 @@ export function estadoDeAlumno(clase: Clase, alumnoId: string): EstadoAlumno {
   return { alumnoId, respuestas: intentos.reduce((n, i) => n + i.estado.respuestas.length, 0), subhabilidades: [...porSub.values()] };
 }
 
+// "Mañana explica primero…" se cuenta por reglas; los grupos salen de k-medias
+// (core/ml/grupos.ts), salvo que se desactive GRUPOS_POR_CLUSTER.
 export function recomendacionDe(clase: Clase): Recomendacion {
-  return recomendar(clase.alumnos.map((a) => estadoDeAlumno(clase, a.id)));
+  const estados = clase.alumnos.map((a) => estadoDeAlumno(clase, a.id));
+  const r = recomendar(estados);
+  return GRUPOS_POR_CLUSTER ? { ...r, ...gruposPorCluster(estados, clase.semilla) } : r;
 }
 
 export interface ColumnaCuadricula {
@@ -295,7 +310,7 @@ export function cuadriculaDe(clase: Clase): Cuadricula {
     celdas: grupos.flatMap((g) =>
       g.columnas.map((c) => {
         const intento = intentoDe(clase, alumno.id, c.testId);
-        return intento?.terminado === true ? (resultado(intento.estado)[c.habilidad]?.color ?? null) : null;
+        return intento?.terminado === true ? (resultadoDe(intento, definicion(c.testId))[c.habilidad]?.color ?? null) : null;
       }),
     ),
   }));
@@ -319,7 +334,7 @@ export function detalleDeAlumno(clase: Clase, alumnoId: string): DetalleAlumno |
   if (alumno === undefined) return null;
   const tests = [...intentosTerminados(clase, alumnoId)].reverse().map((i) => {
     const test = definicion(i.testId);
-    return { test, habilidades: resultado(i.estado).map((r) => ({ ...r, nombre: test.habilidades[r.habilidad]?.nombre ?? "" })) };
+    return { test, habilidades: resultadoDe(i, test).map((r) => ({ ...r, nombre: test.habilidades[r.habilidad]?.nombre ?? "" })) };
   });
   return {
     alumno,

@@ -29,7 +29,7 @@ export const es = {
   "acerca.p1": "RADAR detecta qué parte de cada tema le cuesta a cada alumno de primaria y le da ejercicios para esa parte. Funciona sin internet y se adapta a alumnos con dislexia, TDAH, baja visión o discapacidad auditiva.",
   "acerca.p2": "Los niveles Ciclo I a VI corresponden a los seis años de educación primaria; se usan ciclos porque así se organiza la enseñanza en muchos países donde trabaja ProFuturo.",
   "acerca.notaTitulo": "Una nota honesta",
-  "acerca.nota": "RADAR da una orientación para el docente, no una nota ni un diagnóstico. Sus ajustes aún no se han comprobado con alumnos reales, y el temario es una propuesta internacional, no el currículo oficial de un país. El PIN protege la tablet de forma sencilla, pero no es seguridad fuerte. Todo se guarda solo en este dispositivo.",
+  "acerca.nota": "RADAR combina un modelo probabilístico con un modelo aprendido a partir de datos. Da una orientación para el docente, no una nota ni un diagnóstico. Sus ajustes aún no se han comprobado con alumnos reales, y el temario es una propuesta internacional, no el currículo oficial de un país. El PIN protege la tablet de forma sencilla, pero no es seguridad fuerte. Todo se guarda solo en este dispositivo.",
   "acerca.creado": "Creado para Hack4Edu 2026.",
 
   // ---------- PIN ----------
@@ -51,7 +51,7 @@ export const es = {
   "clase.manana": "Mañana explica primero:",
   "clase.mananaTexto": "Del tema {tema}. Lo necesitan {rojos} de los {evaluados} alumnos que han hecho tests.",
   "clase.grupos": "Grupos para trabajar",
-  "clase.gruposNota": "Cada alumno aparece en el grupo de lo que más necesita.",
+  "clase.gruposNota": "Juntamos a los alumnos con dificultades parecidas. Cada grupo lleva el nombre de lo que más le cuesta.",
   "clase.vanBien": "Van bien",
   "clase.sinTest": "Aún sin hacer ningún test",
   "clase.toda": "Toda la clase",

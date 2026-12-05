@@ -1,7 +1,7 @@
 [
  {
   "pantalla": "1280/01-inicio",
-  "superadas": 29,
+  "superadas": 35,
   "incumplidas": []
  },
  {
@@ -11,12 +11,12 @@
  },
  {
   "pantalla": "1280/03-quien-eres",
-  "superadas": 23,
+  "superadas": 28,
   "incumplidas": []
  },
  {
   "pantalla": "1280/04-mis-tests",
-  "superadas": 35,
+  "superadas": 40,
   "incumplidas": []
  },
  {
@@ -26,24 +26,17 @@
  },
  {
   "pantalla": "1280/06-mi-clase",
-  "superadas": 44,
-  "incumplidas": [
-   {
-    "id": "landmark-unique",
-    "impacto": "moderate",
-    "nodos": 1,
-    "ejemplo": "section[aria-labelledby=\"cuadricula-titulo\"] :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
-   }
-  ]
+  "superadas": 49,
+  "incumplidas": []
  },
  {
   "pantalla": "1280/07-detalle-alumno",
-  "superadas": 34,
+  "superadas": 39,
   "incumplidas": []
  },
  {
   "pantalla": "1280/08-ajustes",
-  "superadas": 42,
+  "superadas": 43,
   "incumplidas": []
  },
  {
@@ -53,54 +46,47 @@
  },
  {
   "pantalla": "1280/10-pregunta-opciones",
-  "superadas": 37,
+  "superadas": 38,
   "incumplidas": []
  },
  {
   "pantalla": "1280/11-pregunta-numero",
-  "superadas": 38,
+  "superadas": 39,
   "incumplidas": []
  },
  {
   "pantalla": "1280/12-pregunta-lectura",
-  "superadas": 26,
-  "incumplidas": [
-   {
-    "id": "heading-order",
-    "impacto": "moderate",
-    "nodos": 1,
-    "ejemplo": "h3 :: Heading order invalid"
-   }
-  ]
+  "superadas": 27,
+  "incumplidas": []
  },
  {
   "pantalla": "1280/13-feedback-acierto",
-  "superadas": 37,
+  "superadas": 38,
   "incumplidas": []
  },
  {
   "pantalla": "1280/14-feedback-fallo",
-  "superadas": 37,
+  "superadas": 38,
   "incumplidas": []
  },
  {
   "pantalla": "1280/15-perfil-dislexia",
-  "superadas": 40,
+  "superadas": 41,
   "incumplidas": []
  },
  {
   "pantalla": "1280/16-perfil-baja-vision",
-  "superadas": 40,
+  "superadas": 41,
   "incumplidas": []
  },
  {
   "pantalla": "1280/17-baja-vision-mis-tests",
-  "superadas": 35,
+  "superadas": 40,
   "incumplidas": []
  },
  {
   "pantalla": "1280/18-perfil-tdah",
-  "superadas": 38,
+  "superadas": 39,
   "incumplidas": []
  },
  {
@@ -110,17 +96,17 @@
  },
  {
   "pantalla": "1280/20-practica-pista",
-  "superadas": 37,
+  "superadas": 38,
   "incumplidas": []
  },
  {
   "pantalla": "1280/21-tus-ejercicios",
-  "superadas": 35,
+  "superadas": 40,
   "incumplidas": []
  },
  {
   "pantalla": "768/01-inicio",
-  "superadas": 29,
+  "superadas": 35,
   "incumplidas": []
  },
  {
@@ -130,12 +116,12 @@
  },
  {
   "pantalla": "768/03-quien-eres",
-  "superadas": 23,
+  "superadas": 28,
   "incumplidas": []
  },
  {
   "pantalla": "768/04-mis-tests",
-  "superadas": 35,
+  "superadas": 40,
   "incumplidas": []
  },
  {
@@ -145,24 +131,17 @@
  },
  {
   "pantalla": "768/06-mi-clase",
-  "superadas": 45,
-  "incumplidas": [
-   {
-    "id": "landmark-unique",
-    "impacto": "moderate",
-    "nodos": 1,
-    "ejemplo": "section[aria-labelledby=\"cuadricula-titulo\"] :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
-   }
-  ]
+  "superadas": 50,
+  "incumplidas": []
  },
  {
   "pantalla": "768/07-detalle-alumno",
-  "superadas": 34,
+  "superadas": 39,
   "incumplidas": []
  },
  {
   "pantalla": "768/08-ajustes",
-  "superadas": 42,
+  "superadas": 43,
   "incumplidas": []
  },
  {
@@ -172,54 +151,47 @@
  },
  {
   "pantalla": "768/10-pregunta-opciones",
-  "superadas": 37,
+  "superadas": 38,
   "incumplidas": []
  },
  {
   "pantalla": "768/11-pregunta-numero",
-  "superadas": 38,
+  "superadas": 39,
   "incumplidas": []
  },
  {
   "pantalla": "768/12-pregunta-lectura",
-  "superadas": 26,
-  "incumplidas": [
-   {
-    "id": "heading-order",
-    "impacto": "moderate",
-    "nodos": 1,
-    "ejemplo": "h3 :: Heading order invalid"
-   }
-  ]
+  "superadas": 27,
+  "incumplidas": []
  },
  {
   "pantalla": "768/13-feedback-acierto",
-  "superadas": 37,
+  "superadas": 38,
   "incumplidas": []
  },
  {
   "pantalla": "768/14-feedback-fallo",
-  "superadas": 37,
+  "superadas": 38,
   "incumplidas": []
  },
  {
   "pantalla": "768/15-perfil-dislexia",
-  "superadas": 40,
+  "superadas": 41,
   "incumplidas": []
  },
  {
   "pantalla": "768/16-perfil-baja-vision",
-  "superadas": 40,
+  "superadas": 41,
   "incumplidas": []
  },
  {
   "pantalla": "768/17-baja-vision-mis-tests",
-  "superadas": 35,
+  "superadas": 40,
   "incumplidas": []
  },
  {
   "pantalla": "768/18-perfil-tdah",
-  "superadas": 38,
+  "superadas": 39,
   "incumplidas": []
  },
  {
@@ -229,12 +201,12 @@
  },
  {
   "pantalla": "768/20-practica-pista",
-  "superadas": 37,
+  "superadas": 38,
   "incumplidas": []
  },
  {
   "pantalla": "768/21-tus-ejercicios",
-  "superadas": 35,
+  "superadas": 40,
   "incumplidas": []
  }
 ]
