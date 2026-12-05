@@ -17,6 +17,14 @@ export interface RespuestaRegistrada {
   readonly itemId: string;
   readonly requiere: readonly number[];
   readonly acierto: boolean;
+  // Se guarda para las características del modelo aprendido (src/core/ml). Los
+  // resultados guardados antes de añadirla no la tienen.
+  readonly dificultad?: 1 | 2 | 3;
+}
+
+// La respuesta tal y como se guarda: sin dificultad si el item no la trae.
+function registro(item: Item, acierto: boolean): RespuestaRegistrada {
+  return { itemId: item.id, requiere: item.requiere, acierto, ...(item.dificultad === undefined ? {} : { dificultad: item.dificultad }) };
 }
 
 export interface EstadoTest {
@@ -102,7 +110,7 @@ export function responder(estado: EstadoTest, item: Item, acierto: boolean): Est
   return {
     ...estado,
     conjunta: actualizar(estado.conjunta, item, acierto),
-    respuestas: [...estado.respuestas, { itemId: item.id, requiere: item.requiere, acierto }],
+    respuestas: [...estado.respuestas, registro(item, acierto)],
   };
 }
 
@@ -135,7 +143,7 @@ export function aplicarMiniTest(estado: EstadoTest, habilidad: number, respuesta
     (actual, { item, acierto }) => ({
       ...actual,
       conjunta: actualizar(actual.conjunta, item, acierto),
-      respuestas: [...actual.respuestas, { itemId: item.id, requiere: item.requiere, acierto }],
+      respuestas: [...actual.respuestas, registro(item, acierto)],
     }),
     inicial,
   );

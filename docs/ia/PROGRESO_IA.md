@@ -7,6 +7,11 @@ Rama: `ia-asignatura`. Si se pierde el contexto, retomar desde aquí.
 - **Entorno:** el repo ya estaba clonado en la sesión. Node 22.23 ejecuta los `.ts` directamente (type stripping activado por defecto desde Node 22.18), así que no hizo falta instalar Node 26.
 - **Chrome:** `scripts/cdp.ts` tenía la ruta de Chrome de macOS fija. Ahora acepta la variable `CHROME` (por defecto, la misma ruta de Mac) y añade `--no-sandbox` solo si se ejecuta como root. Así `CHROME=/usr/bin/google-chrome npm run e2e` funciona en Linux. En Mac no cambia nada.
 
+- **Dificultad en las respuestas:** `RespuestaRegistrada` guarda ahora `dificultad` (opcional). Los resultados guardados antes no la tienen y las características los tratan como dificultad 2.
+- **Dataset:** 4.000 alumnos × 2 tests de tema al azar (de los 90). 20 % de alumnos a prueba. Solo tests de tema: el modelo aprendido se aplica solo a tests de tema; los de repaso y final siguen solo con el motor bayesiano.
+- **Parámetros reales de la simulación** (slip 0,10/0,15/0,22, guess abierta 0,08) distintos de los SUPUESTOS del motor, para que el aprendizaje de parámetros tenga algo que descubrir.
+- **Clase para el cluster:** 400 alumnos con los 3 tests de la demo (9 subhabilidades), en `ia/datos/clase_perfiles.csv`.
+
 ## Checklist
 
 ### Fase 0 — Preparación
@@ -15,10 +20,10 @@ Rama: `ia-asignatura`. Si se pierde el contexto, retomar desde aquí.
 - [x] Comprobar base: typecheck, 1546 tests, build y e2e (41/41) en verde
 
 ### Fase 1 — Datos (TypeScript)
-- [ ] `src/core/ml/caracteristicas.ts`: función única de características
-- [ ] `scripts/dataset.ts` + `npm run dataset`
-- [ ] Perfiles de alumno simulados documentados
-- [ ] CSV en `ia/datos/` separados por alumno (entrenamiento / prueba)
+- [x] `src/core/ml/caracteristicas.ts`: función única de características (18)
+- [x] `scripts/dataset.ts` + `npm run dataset` (simulador en `scripts/simulacion.ts`, 11 s, determinista: md5 idéntico en dos ejecuciones)
+- [x] Perfiles de alumno simulados documentados (en `scripts/simulacion.ts` y en la memoria)
+- [x] CSV en `ia/datos/` separados por alumno (entrenamiento / prueba)
 
 ### Fase 2 — Cuaderno
 - [ ] `ia/requirements.txt`
