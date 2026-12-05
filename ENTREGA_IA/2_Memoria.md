@@ -7,7 +7,7 @@
 
 ---
 
-## Parte 1. El problema y los datos
+## El problema y los datos
 
 ### ▪ ¿Por qué hemos elegido este proyecto?
 
@@ -59,7 +59,7 @@ Un detalle que condiciona todo el trabajo: con un test de 10 preguntas y 2 o 3 s
 
 ---
 
-## Parte 2. Métodos, resultados y uso en la app
+## Métodos, resultados y uso en la app
 
 ### ▪ Cómo hemos trabajado
 
