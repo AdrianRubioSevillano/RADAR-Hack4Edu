@@ -194,7 +194,7 @@ export function simularAlumnoClase(indice: number, semilla: number = SEMILLA_DAT
     const test = testPorId(testId) as DefinicionTest;
     const sim = simularTest(test, perfil, derivarSemilla(semilla, `clase/${id}/${testId}`));
     return resultado(sim.estado).map((r) => ({ id: test.habilidades[r.habilidad]?.id ?? "", p: r.p, color: r.color, domina: sim.verdad.domina[r.habilidad] ?? false }));
-  });
+  }).sort((a, b) => (ORDEN_SUB.get(a.id) ?? 0) - (ORDEN_SUB.get(b.id) ?? 0)); // orden del temario
   return { id, perfil, subhabilidades };
 }
 

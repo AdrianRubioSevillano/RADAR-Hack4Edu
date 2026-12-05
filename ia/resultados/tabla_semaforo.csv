@@ -1,0 +1,4 @@
+semáforo,% verde,% amarillo,% rojo,acierto en decididos,no domina en rojo (%),no domina escapados en verde,domina marcados en rojo
+Solo motor bayesiano,44.654,4.995,50.351,0.908,90.027,119,204
+Bayes + segunda opinión (Regresión logística),43.71,8.126,48.164,0.92,87.696,105,166
+Bayes + segunda opinión (MLP),43.656,7.505,48.839,0.919,88.618,105,174

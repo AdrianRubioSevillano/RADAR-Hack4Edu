@@ -1,0 +1,9 @@
+# Entorno del cuaderno ia/RADAR_IA.ipynb (Python 3.13)
+numpy==2.5.5
+pandas==3.1.2
+matplotlib==3.11.2
+scikit-learn==1.9.1
+# Para ejecutar el cuaderno
+jupyter
+nbconvert
+ipykernel

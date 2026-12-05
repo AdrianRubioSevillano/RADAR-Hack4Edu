@@ -12,6 +12,9 @@ Rama: `ia-asignatura`. Si se pierde el contexto, retomar desde aquí.
 - **Parámetros reales de la simulación** (slip 0,10/0,15/0,22, guess abierta 0,08) distintos de los SUPUESTOS del motor, para que el aprendizaje de parámetros tenga algo que descubrir.
 - **Clase para el cluster:** 400 alumnos con los 3 tests de la demo (9 subhabilidades), en `ia/datos/clase_perfiles.csv`.
 
+- **Cuaderno:** se genera con un script auxiliar que no está en el repo; a partir de ahora se edita el `.ipynb` directamente. Sin scipy (no está en la lista): sin dendrograma; el scatter 2D usa dos ejes interpretables (p media en números / lectura) en vez de PCA, que no se ha visto.
+- **Modelo para la app:** regla fijada antes de mirar la prueba: MLP solo si gana a la regresión logística en > 1 punto de VC. Ganó por 0,24 → regresión logística.
+
 ## Checklist
 
 ### Fase 0 — Preparación
@@ -26,10 +29,10 @@ Rama: `ia-asignatura`. Si se pierde el contexto, retomar desde aquí.
 - [x] CSV en `ia/datos/` separados por alumno (entrenamiento / prueba)
 
 ### Fase 2 — Cuaderno
-- [ ] `ia/requirements.txt`
-- [ ] `ia/RADAR_IA.ipynb` (10 apartados) ejecutado con salidas
-- [ ] Figuras en `ia/figuras/`
-- [ ] `src/core/ml/modelo.json` y `tests/core/ml_fixture.json`
+- [x] `ia/requirements.txt` (versiones fijadas)
+- [x] `ia/RADAR_IA.ipynb` (10 apartados) ejecutado con salidas (≈3 min, sin errores ni avisos)
+- [x] Figuras en `ia/figuras/` (11) y tablas en `ia/resultados/` (8 CSV)
+- [x] `src/core/ml/modelo.json` (regresión logística, elegida por la regla de VC) y `tests/core/ml_fixture.json`
 
 ### Fase 3 — Integración en la app
 - [ ] Inferencia del modelo en TS
