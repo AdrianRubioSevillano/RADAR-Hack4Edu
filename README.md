@@ -12,7 +12,8 @@ Equipo: Adrián Rubio Sevillano, Luis Herrero Insúa y Pablo Hernández Martín.
 RADAR-Hack4Edu/
 ├── ENTREGA_IA/                 ← todo lo que se entrega en la asignatura de IA
 │   ├── 1_Anteproyecto.md
-│   ├── 2_Memoria.md            (borrador; se pasa a PDF de máx. 15 páginas)
+│   ├── 2_Memoria.md            (texto de la memoria)
+│   ├── 2_Memoria.pdf           (la memoria lista para entregar, 13 páginas)
 │   ├── 3_Uso_de_IA.md          (declaración de uso de IA; tiene huecos para rellenar)
 │   ├── 4_Guion_presentacion.md (defensa de 5 minutos)
 │   └── cuaderno/
