@@ -33,7 +33,26 @@ La demo trae una clase de Ciclo II con 20 alumnos simulados y 3 sin empezar. El 
 - **Alumno:** elige su nombre, hace los tests asignados y recibe ejercicios de lo que necesita, sin notas.
 - **Profesor:** con un PIN ve una sola pantalla: "Mañana explica primero…", grupos y semáforo por alumno.
 - **Temario:** 6 niveles (Ciclo I a VI), 3 bloques (números, lectura, pensar y decidir), 90 temas, 221 subhabilidades y 126 tests, en [docs/TEMARIO.md](docs/TEMARIO.md). Las preguntas se generan con semilla.
-- **Motor:** modelo DINA con inferencia bayesiana exacta y selección de la pregunta que más información aporta. En `src/core`, sin mostrarse nunca en la interfaz.
+- **Motor:** modelo DINA con inferencia bayesiana exacta y selección de la pregunta que más información aporta, más un modelo aprendido a partir de datos como segunda opinión y k-medias para los grupos. En `src/core`, sin mostrarse nunca en la interfaz.
+
+## Módulo de IA
+
+Trabajo final de la asignatura de Inteligencia Artificial (UPSA). Además del motor probabilístico, RADAR usa aprendizaje automático entrenado y evaluado por nosotros:
+
+- **Semáforo con segunda opinión:** una regresión logística aprendida de datos revisa cada resultado de los tests de tema. Si no coincide con el motor bayesiano, el color queda en 🟡.
+- **Grupos por k-medias:** los grupos de "Mi clase" se forman con k-medias (2 a 4 grupos, elegidos por silueta).
+- El cuaderno `ia/RADAR_IA.ipynb` compara 8 técnicas vistas en clase con el motor bayesiano, analiza sesgo y varianza, aprende los parámetros de la red bayesiana y estudia el cluster de alumnos. La memoria está en [docs/ia/MEMORIA_TRABAJO_IA.md](docs/ia/MEMORIA_TRABAJO_IA.md).
+
+Cómo reproducirlo:
+
+```bash
+npm run dataset                     # alumnos simulados → ia/datos/ (siempre igual)
+python3 -m venv .venv && source .venv/bin/activate && pip install -r ia/requirements.txt
+jupyter nbconvert --to notebook --execute --inplace ia/RADAR_IA.ipynb   # entrena y exporta src/core/ml/modelo.json
+npm test                            # comprueba, entre otras cosas, que TypeScript da lo mismo que Python
+```
+
+`npm run e2e` y `npm run capturas` usan Chrome; fuera de Mac, indica dónde está: `CHROME=/usr/bin/google-chrome npm run e2e`.
 
 ## Accesibilidad
 

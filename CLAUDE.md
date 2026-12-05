@@ -111,3 +111,20 @@ Las preguntas son **las mismas**. Cambia la presentación.
 - **Refuerzo:** el paquete solo contiene la subhabilidad 🔴, ordenado por dificultad.
 - **Roles:** sin PIN no se accede a las rutas del profesor.
 - **Accesibilidad:** con el perfil de dislexia se muestra `enunciadoFacil`; con auditiva, ningún feedback depende del audio.
+
+## 12. Módulo de IA (asignatura)
+
+Añadido para el trabajo final de Inteligencia Artificial (UPSA). Todo en la rama `ia-asignatura`; el detalle está en `docs/ia/`.
+
+- **Qué es:** aprendizaje automático visto en clase, entrenado y evaluado por el equipo, que **se usa en la app**. El motor DINA + Bayes + EIG de la sección 5 se mantiene sin cambios.
+- **Técnicas permitidas (lista cerrada):** LDA de Fisher, regresión logística, SVM lineal y RBF, KNN, MLP, redes RBF, Random Forest, redes densas (Keras, solo si aporta), Naive Bayes, redes bayesianas (inferencia y aprendizaje de parámetros), k-medias, mixturas, cluster jerárquico; validación cruzada, sesgo-varianza, curvas de aprendizaje. Librerías: numpy, pandas, matplotlib, scikit-learn. **Prohibido:** LLMs, APIs externas, modelos preentrenados, PyTorch, XGBoost/LightGBM.
+- **Datos:** `npm run dataset` (`scripts/dataset.ts` + `scripts/simulacion.ts`) simula 4.000 alumnos con el motor y las preguntas reales y escribe `ia/datos/`. Determinista con su semilla. Los perfiles de alumno y los parámetros "reales" de la simulación son SUPUESTOS.
+- **Características:** una sola función, `src/core/ml/caracteristicas.ts`, compartida por el dataset y la app. Las respuestas guardan ahora `dificultad` (opcional; sin ella cuenta como 2).
+- **Cuaderno:** `ia/RADAR_IA.ipynb` (Python, entorno en `.venv` con `ia/requirements.txt`). Se ejecuta entero con `jupyter nbconvert --to notebook --execute --inplace ia/RADAR_IA.ipynb`, se guarda con salidas y exporta `src/core/ml/modelo.json` y `tests/core/ml_fixture.json`. Esos dos JSON no se editan a mano.
+- **En la app (`src/core/ml/`, funciones puras, sin `Math.random()`):**
+  - `modelo.ts`: estandarización + capas densas en TypeScript (regresión logística o MLP). Nada de Python en la app.
+  - `segundaOpinion.ts`: en los tests de tema, si el modelo aprendido no coincide con el color del motor bayesiano (verde/rojo), queda 🟡. Constante `SEGUNDA_OPINION`. Solo convierte en amarillo, nunca crea rojos ni verdes. El "superado" del mini-test sigue siendo solo bayesiano.
+  - `kmedias.ts` y `grupos.ts`: grupos de "Mi clase" por k-medias++ con semilla, k de 2 a `MAXIMO_GRUPOS` = 4 elegido por silueta, solo con evaluados que tienen algún rojo; nombre = subhabilidad con menor p en el centro del grupo. Constante `GRUPOS_POR_CLUSTER`. Los alumnos sin respuestas no cuentan nunca.
+- **El docente sigue sin ver nada técnico:** ni "k-medias", ni "regresión", ni probabilidades. En "Acerca", una línea: "RADAR combina un modelo probabilístico con un modelo aprendido a partir de datos".
+- **Tests obligatorios añadidos** (`tests/core/ml.test.ts`): TypeScript = Python en los 50 ejemplos del fixture (tolerancia 1e-6); características iguales que en el dataset; k-medias determinista; reglas del semáforo combinado; alumnos sin respuestas fuera de los grupos.
+- **Honestidad:** las cifras de `docs/ia/` salen del cuaderno. Resultado principal: el motor bayesiano empata en acierto con los 8 clasificadores (≈ 89 %) y es el que mejor detecta a los que no dominan; el modelo aprendido se usa como segunda opinión, no como sustituto.
