@@ -13,7 +13,8 @@ RADAR-Hack4Edu/
 ├── ENTREGA_IA/                 ← todo lo que se entrega en la asignatura de IA
 │   ├── 1_Anteproyecto.md
 │   ├── 2_Memoria.md            (texto de la memoria)
-│   ├── 2_Memoria.pdf           (la memoria lista para entregar, 9 páginas) 
+│   ├── 2_Memoria.pdf           (la memoria lista para entregar, 10 páginas)
+│   ├── capturas/               (capturas de la app que salen en la memoria)
 │   └── cuaderno/
 │       ├── RADAR_IA.ipynb      (cuaderno Jupyter que se entrega)
 │       ├── requirements.txt

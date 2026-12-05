@@ -17,6 +17,10 @@ Además, el problema nos parece importante. En muchas escuelas de Latinoamérica
 
 Cada tema de primaria se divide en 2 o 3 **subhabilidades** ordenadas. Por ejemplo, en el tema "Dinero": contar monedas → pagar una cantidad → cambio sencillo. El alumno hace un test de 10 preguntas que se adapta a sus respuestas, y la app decide para cada subhabilidad si la domina o no.
 
+![Pantalla Mi clase de la maestra](capturas/mi_clase.png)
+
+*Figura 1. Pantalla "Mi clase" de la maestra: la recomendación del día y los grupos de alumnos para trabajar.*
+
 | Concepto | Detalle | Relevancia en este trabajo |
 |---|---|---|
 | Qué ve la maestra | Un semáforo por alumno: 🟢 lo domina, 🟡 aún no está claro, 🔴 necesita refuerzo | Es la decisión que queremos mejorar |
@@ -82,7 +86,7 @@ Como en las prácticas, empezamos con un problema de dos dimensiones donde se pu
 
 ![Fronteras de decisión en el problema sintético](cuaderno/figuras/03_sinteticos_fronteras.png)
 
-*Figura 1. Fronteras de decisión de cada método. Los puntos son el conjunto de prueba.*
+*Figura 2. Fronteras de decisión de cada método. Los puntos son el conjunto de prueba.*
 
 - **Métodos lineales** (LDA, regresión logística, SVM lineal): trazan una recta y no pueden rodear a una clase que está a ambos lados de la otra. Se quedan en un **71–72 %** de acierto.
 - **Métodos no lineales** (SVM RBF, KNN, Naive Bayes, MLP): llegan al **83–86 %**.
@@ -108,7 +112,7 @@ Esto nos resultó útil para entender después por qué, en el problema real, un
 
 ![Comparación de métodos](cuaderno/figuras/05_comparacion_metodos.png)
 
-*Figura 2. Acierto y detección de "no domina" de todos los métodos.*
+*Figura 3. Acierto y detección de "no domina" de todos los métodos.*
 
 El resultado nos sorprendió: **los ocho clasificadores quedan en una franja de poco más de un punto (88–89 %) y la red bayesiana original está arriba del todo**. En lo que más nos importa, detectar a los que no dominan, la red bayesiana es la mejor: detecta el 92,1 % y se le escapan 146 casos, frente a 170–204 de los clasificadores.
 
@@ -116,7 +120,7 @@ El resultado nos sorprendió: **los ocho clasificadores quedan en una franja de 
 
 ![Curvas de aprendizaje](cuaderno/figuras/06_curvas_aprendizaje.png)
 
-*Figura 3. Curvas de aprendizaje del perceptrón multicapa y de la regresión logística.*
+*Figura 4. Curvas de aprendizaje del perceptrón multicapa y de la regresión logística.*
 
 - **Curvas de aprendizaje:** con todos los datos, el error de entrenamiento y el de validación son prácticamente iguales (en torno al 12 %). Es decir, los modelos **no sobreajustan**, y tener más alumnos simulados no mejoraría el resultado.
 - **Curvas de complejidad:** en KNN se ve la forma típica de clase. Con *k* = 1 el error de entrenamiento baja al 7 % pero el de validación sube al 18 % (varianza), y con *k* grande los dos se juntan. En el perceptrón, añadir neuronas apenas cambia nada.
@@ -156,7 +160,7 @@ Para los grupos de refuerzo probamos **k-medias**, **cluster jerárquico aglomer
 
 ![Grupos de alumnos](cuaderno/figuras/10_grupos_2d.png)
 
-*Figura 4. Grupos de k-medias y del aglomerativo, dibujados con la probabilidad media en números y en lectura.*
+*Figura 5. Grupos de k-medias y del aglomerativo, dibujados con la probabilidad media en números y en lectura.*
 
 - **Lo que salió:** la silueta es baja con todos los métodos (0,16–0,17 con k-medias). Es decir, **los alumnos no forman grupos naturales bien separados**: cada uno tiene su propia combinación de dificultades.
 - **Lo que elegimos:** aun así, la maestra necesita organizar el refuerzo en pocos grupos. k-medias forma entre 2 y 4 grupos por clase, mientras que las reglas que tenía la app formaban casi 8 de media. Con k-medias los grupos son **menos y más grandes**, que es lo que una maestra puede atender en el aula.
@@ -171,6 +175,11 @@ Uno de nuestros objetivos era que el trabajo no se quedara en el cuaderno, sino 
     2. La app lo lee y hace el mismo cálculo en TypeScript.
     3. Un test automático comprueba que la app da **exactamente lo mismo que Python** en 50 ejemplos.
 - **Qué cambia para la maestra:** el semáforo incluye la segunda opinión y los grupos de "Mi clase" se hacen con k-medias. La pantalla sigue igual de sencilla, sin ninguna palabra técnica. En la clase de la demo, k-medias forma dos grupos ("Cambio sencillo", con 13 alumnos, y "Llevando", con 5), y la segunda opinión cambia 3 de las 180 casillas del semáforo.
+
+![Ficha de un alumno en la app](capturas/detalle_alumno.png)
+
+*Figura 6. Ficha de una alumna en la app: el semáforo de cada subhabilidad y los ejercicios que tiene para practicar.*
+
 
 
 ### ▪ Conclusiones
