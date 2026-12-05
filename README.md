@@ -14,8 +14,6 @@ RADAR-Hack4Edu/
 │   ├── 1_Anteproyecto.md
 │   ├── 2_Memoria.md            (texto de la memoria)
 │   ├── 2_Memoria.pdf           (la memoria lista para entregar, 13 páginas)
-│   ├── 3_Uso_de_IA.md          (declaración de uso de IA; tiene huecos para rellenar)
-│   ├── 4_Guion_presentacion.md (defensa de 5 minutos)
 │   └── cuaderno/
 │       ├── RADAR_IA.ipynb      (cuaderno Jupyter que se entrega)
 │       ├── requirements.txt
