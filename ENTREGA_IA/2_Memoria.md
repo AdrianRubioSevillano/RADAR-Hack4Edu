@@ -7,8 +7,6 @@
 
 ---
 
-## El problema y los datos
-
 ### ▪ ¿Por qué hemos elegido este proyecto?
 
 En noviembre participamos en el Hack4Edu 2026, el hackatón de la UPSA con ProFuturo, con una app llamada **RADAR**. Cuando el profesor nos dijo que el proyecto del hackatón podía servir como trabajo de la asignatura siempre que incluyese métodos vistos en clase, lo tuvimos claro: era la oportunidad de aplicar lo que habíamos aprendido a un problema real que ya conocíamos a fondo, en vez de empezar un trabajo desde cero.
@@ -57,9 +55,6 @@ Además, los alumnos simulados se despistan y aciertan por suerte con unas proba
 
 Un detalle que condiciona todo el trabajo: con un test de 10 preguntas y 2 o 3 subhabilidades, cada subhabilidad recibe solo **entre 2 y 5 preguntas**. Es muy poca información: un alumno que domina puede fallar una por despiste, y uno que no domina puede acertar por suerte.
 
----
-
-## Métodos, resultados y uso en la app
 
 ### ▪ Cómo hemos trabajado
 
@@ -177,9 +172,6 @@ Uno de nuestros objetivos era que el trabajo no se quedara en el cuaderno, sino 
     3. Un test automático comprueba que la app da **exactamente lo mismo que Python** en 50 ejemplos.
 - **Qué cambia para la maestra:** el semáforo incluye la segunda opinión y los grupos de "Mi clase" se hacen con k-medias. La pantalla sigue igual de sencilla, sin ninguna palabra técnica. En la clase de la demo, k-medias forma dos grupos ("Cambio sencillo", con 13 alumnos, y "Llevando", con 5), y la segunda opinión cambia 3 de las 180 casillas del semáforo.
 
----
-
-## Conclusiones y limitaciones
 
 ### ▪ Conclusiones
 
