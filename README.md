@@ -12,7 +12,7 @@ Equipo: Adrián Rubio Sevillano, Luis Herrero Insúa y Pablo Hernández Martín.
 RADAR-Hack4Edu/
 ├── ENTREGA_IA/                 ← todo lo que se entrega en la asignatura de IA
 │   ├── 1_Anteproyecto.md
-│   ├── 2_Memoria.pdf           (la memoria lista para entregar, 10 páginas)
+│   ├── 2_Memoria.pdf           (la memoria lista para entregar, 34 páginas)
 │   └── cuaderno/
 │       ├── RADAR_IA.ipynb      (cuaderno Jupyter que se entrega)
 │       ├── requirements.txt
