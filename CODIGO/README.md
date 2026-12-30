@@ -39,9 +39,9 @@ La demo trae una clase de Ciclo II con 20 alumnos simulados y 3 sin empezar.
 
 Trabajo final de la asignatura de Inteligencia Artificial (UPSA). Además del motor probabilístico, RADAR usa aprendizaje automático entrenado y evaluado por nosotros:
 
-- **Semáforo con segunda opinión:** una regresión logística aprendida de datos revisa cada resultado de los tests de tema. Si no coincide con el motor bayesiano, el color queda en 🟡.
+- **Semáforo con segunda opinión:** una regresión logística aprendida de datos (sobre la proporción de aciertos, la variable que eligió la selección dentro de la validación cruzada) revisa cada resultado de los tests de tema. Si no coincide con el motor bayesiano, el color queda en 🟡.
 - **Grupos por k-medias:** los grupos de "Mi clase" se forman con k-medias (2 a 4 grupos, elegidos por silueta).
-- El cuaderno `../ENTREGA_IA/cuaderno/RADAR_IA.ipynb` compara 8 técnicas vistas en clase con el motor bayesiano, analiza sesgo y varianza, aprende los parámetros de la red bayesiana y estudia el cluster de alumnos. La memoria está en [../ENTREGA_IA/2_Memoria.pdf](../ENTREGA_IA/2_Memoria.pdf).
+- El cuaderno `../ENTREGA_IA/cuaderno/RADAR_IA.ipynb` compara 8 técnicas vistas en clase con el motor bayesiano, analiza sesgo y varianza, aprende los parámetros de la red bayesiana, estudia el cluster de alumnos, analiza la contribución de las variables (ablación y selección anidada) y prueba la robustez en 7 escenarios de simulación. La memoria está en [../ENTREGA_IA/2_Memoria.pdf](../ENTREGA_IA/2_Memoria.pdf).
 
 Cómo reproducirlo:
 
