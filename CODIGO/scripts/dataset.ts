@@ -2,10 +2,12 @@
 // Uso: npm run dataset. Con la misma semilla, los CSV salen idénticos byte a byte.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { NOMBRES_CARACTERISTICAS } from "../src/core/ml/caracteristicas.ts";
-import { filasDe, grupoPorReglas, PERFILES, SEMILLA_DATASET, simularAlumno, simularAlumnoClase, TESTS_CLASE, type AlumnoSimulado } from "./simulacion.ts";
+import { ESCENARIOS, filasDe, grupoPorReglas, PERFILES, SEMILLA_DATASET, simularAlumno, simularAlumnoClase, TESTS_CLASE, type AlumnoSimulado } from "./simulacion.ts";
 
 export const ALUMNOS = 4000;
 export const ALUMNOS_CLASE = 400;
+export const ALUMNOS_ESCENARIO = 1000;
+export const SEMILLA_ESCENARIOS = 7777; // alumnos distintos de los del dataset principal
 const DIR = "../ENTREGA_IA/cuaderno/datos";
 
 // Números con 10 cifras significativas: suficiente y estable entre plataformas.
@@ -48,6 +50,16 @@ writeFileSync(
   ]),
 );
 console.log(`clase (${TESTS_CLASE.join(", ")}): ${clase.length} alumnos, ${subs.length} subhabilidades`);
+
+// Otros escenarios de simulación, para probar la robustez: alumnos nuevos (otra semilla),
+// todos para evaluar. El modelo se entrena solo con el dataset principal.
+const filasEscenarios = ESCENARIOS.flatMap((escenario) =>
+  Array.from({ length: ALUMNOS_ESCENARIO }, (_, i) => simularAlumno(i, SEMILLA_ESCENARIOS, escenario))
+    .flatMap(filasDe)
+    .map((f) => [escenario.id, f.alumno, f.perfil, f.test, f.habilidad, f.subhabilidad, ...f.caracteristicas, f.pBayes, f.colorBayes, f.domina ? 1 : 0]),
+);
+writeFileSync(`${DIR}/escenarios.csv`, csv([["escenario", ...cabecera], ...filasEscenarios]));
+console.log(`escenarios: ${ESCENARIOS.map((e) => e.id).join(", ")} (${ALUMNOS_ESCENARIO} alumnos cada uno, ${filasEscenarios.length} filas)`);
 
 const porPerfil = PERFILES.map((p) => `${p.id} ${alumnos.filter((a) => a.perfil === p.id).length}`).join(" · ");
 console.log(`alumnos: ${ALUMNOS} (${porPerfil}) en ${((Date.now() - inicio) / 1000).toFixed(1)} s`);

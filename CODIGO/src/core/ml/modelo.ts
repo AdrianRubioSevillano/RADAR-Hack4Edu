@@ -1,6 +1,7 @@
-// Modelo aprendido a partir de datos (ENTREGA_IA/cuaderno/RADAR_IA.ipynb, apartado 9): estandarización
-// de las características y una red densa (una sola capa logística = regresión
-// logística; varias capas = MLP). Se ejecuta en el navegador, sin red ni Python.
+// Modelo aprendido a partir de datos (ENTREGA_IA/cuaderno/RADAR_IA.ipynb, apartados 9 a 11): estandarización
+// de las características que usa el modelo y una red densa (una sola capa logística = regresión
+// logística; varias capas = MLP). Puede usar todas las características o solo las que eligió
+// la selección de variables. Se ejecuta en el navegador, sin red ni Python.
 import datos from "./modelo.json" with { type: "json" };
 import { MotorError } from "../tipos.ts";
 import type { EstadoTest } from "../test.ts";
@@ -16,7 +17,7 @@ export interface Capa {
 
 export interface Modelo {
   readonly tipo: "logistica" | "mlp";
-  readonly caracteristicas: readonly string[];
+  readonly caracteristicas: readonly string[]; // las que usa, en el orden de NOMBRES_CARACTERISTICAS
   readonly media: readonly number[];
   readonly escala: readonly number[];
   readonly capas: readonly Capa[];
@@ -34,8 +35,12 @@ export function validarModelo(d: unknown): Modelo {
   };
   if (m.tipo !== "logistica" && m.tipo !== "mlp") falla("tipo desconocido");
   const nombres = m.caracteristicas;
-  if (!Array.isArray(nombres) || nombres.join() !== NOMBRES_CARACTERISTICAS.join()) falla("las características no coinciden con src/core/ml/caracteristicas.ts");
-  const n = NOMBRES_CARACTERISTICAS.length;
+  const todas: readonly string[] = NOMBRES_CARACTERISTICAS;
+  if (!Array.isArray(nombres) || nombres.length === 0) falla("sin características");
+  const posiciones = (nombres as unknown[]).map((c) => (typeof c === "string" ? todas.indexOf(c) : -1));
+  if (posiciones.some((i) => i < 0)) falla("hay características que no existen en src/core/ml/caracteristicas.ts");
+  if (posiciones.some((i, j) => j > 0 && i <= (posiciones[j - 1] ?? -1))) falla("características repetidas o fuera de orden");
+  const n = posiciones.length;
   if (!esNumeros(m.media) || m.media.length !== n || !esNumeros(m.escala) || m.escala.length !== n || m.escala.some((e) => e <= 0)) falla("escalado inválido");
   if (typeof m.umbral !== "number" || m.umbral <= 0 || m.umbral >= 1) falla("umbral inválido");
   if (!Array.isArray(m.capas) || m.capas.length === 0) falla("sin capas");
@@ -58,8 +63,15 @@ function activar(z: number, a: Activacion): number {
   return a === "logistica" ? logistica(z) : z;
 }
 
-// Probabilidad de que el alumno domine, según el modelo aprendido.
-export function probabilidadModelo(modelo: Modelo, x: readonly number[]): number {
+// Las características que usa el modelo, sacadas del vector completo de caracteristicas().
+export function seleccionar(modelo: Modelo, xCompleto: readonly number[]): readonly number[] {
+  const todas: readonly string[] = NOMBRES_CARACTERISTICAS;
+  return modelo.caracteristicas.map((c) => xCompleto[todas.indexOf(c)] ?? 0);
+}
+
+// Probabilidad de que el alumno domine, según el modelo aprendido. Recibe las 18 características.
+export function probabilidadModelo(modelo: Modelo, xCompleto: readonly number[]): number {
+  const x = seleccionar(modelo, xCompleto);
   let capa: readonly number[] = x.map((v, i) => (v - (modelo.media[i] ?? 0)) / (modelo.escala[i] ?? 1));
   for (const { pesos, sesgos, activacion } of modelo.capas) {
     capa = sesgos.map((b, j) => activar(capa.reduce((s, v, i) => s + v * (pesos[i]?.[j] ?? 0), b), activacion));

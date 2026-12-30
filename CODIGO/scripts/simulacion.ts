@@ -34,43 +34,93 @@ const UMBRAL_PARCIAL: Readonly<Record<1 | 2 | 3, number>> = { 1: 0.3, 2: 0.5, 3:
 const PREGUNTA_CANSANCIO = 6; // índice desde el que se cansa (7.ª pregunta)
 const SLIP_EXTRA_CANSANCIO = 0.35;
 
+// ---------- Escenarios de simulación ----------
+// Un escenario fija cómo son los alumnos simulados. El BASE es el del dataset principal;
+// los demás sirven para comprobar si las conclusiones aguantan cuando los alumnos cambian.
+// Todos son SUPUESTOS de simulación.
+export interface Escenario {
+  readonly id: string;
+  readonly descripcion: string;
+  readonly pesos: Readonly<Record<Perfil, number>>; // proporción de cada perfil (suman 1)
+  readonly slip: Readonly<Record<1 | 2 | 3, number>>; // descuido real por dificultad
+  readonly guessAbierta: number; // acierto por suerte real al escribir el número
+  readonly sesgoNivel: number; // 1 = nivel uniforme; > 1 = más alumnos con poco nivel
+  readonly pDominaSinOrden: number; // probabilidad de dominar cada subhabilidad en «sin_orden» y «azar»
+  readonly preguntas: number | null; // null = las del test (10); un número = test más corto
+}
+
+export const ESCENARIO_BASE: Escenario = {
+  id: "base",
+  descripcion: "El del dataset principal: mezcla de los cinco perfiles.",
+  pesos: Object.fromEntries(PERFILES.map((p) => [p.id, p.peso])) as Record<Perfil, number>,
+  slip: SLIP_REAL,
+  guessAbierta: GUESS_ABIERTA_REAL,
+  sesgoNivel: 1,
+  pDominaSinOrden: 0.5,
+  preguntas: null,
+};
+
+const conPesos = (orden: number, sinOrden: number, parcial: number, cansancio: number, azar: number): Record<Perfil, number> =>
+  ({ orden, sin_orden: sinOrden, parcial, cansancio, azar });
+
+export const ESCENARIOS: readonly Escenario[] = [
+  ESCENARIO_BASE,
+  { ...ESCENARIO_BASE, id: "como_el_modelo", descripcion: "Todos los alumnos responden como supone la app: respetan el orden y se despistan lo que el motor cree.",
+    pesos: conPesos(1, 0, 0, 0, 0), slip: { 1: 0.08, 2: 0.12, 3: 0.16 }, guessAbierta: 0.05 },
+  { ...ESCENARIO_BASE, id: "mas_despistes", descripcion: "Alumnos mucho más despistados y que adivinan más que en el escenario base.",
+    slip: { 1: 0.15, 2: 0.22, 3: 0.3 }, guessAbierta: 0.12 },
+  { ...ESCENARIO_BASE, id: "sin_prerrequisitos", descripcion: "Nadie respeta el orden del temario: cada subhabilidad se domina o no por separado.",
+    pesos: conPesos(0, 1, 0, 0, 0) },
+  { ...ESCENARIO_BASE, id: "mucho_ruido", descripcion: "Muchos más alumnos que se cansan o contestan al azar.",
+    pesos: conPesos(0.2, 0.1, 0.2, 0.3, 0.2) },
+  { ...ESCENARIO_BASE, id: "nivel_bajo", descripcion: "Una clase con menos nivel: la mayoría domina pocas subhabilidades.",
+    sesgoNivel: 2, pDominaSinOrden: 0.25 },
+  { ...ESCENARIO_BASE, id: "test_corto", descripcion: "Tests de 6 preguntas en lugar de 10 (por ejemplo, la primera parte del test dividido del perfil de TDAH).",
+    preguntas: 6 },
+];
+
 export interface Verdad {
   readonly domina: readonly boolean[];
   readonly nivel: readonly number[]; // solo cuenta en «parcial»
 }
 
-function elegirPerfil(rng: Rng): Perfil {
+function elegirPerfil(rng: Rng, escenario: Escenario = ESCENARIO_BASE): Perfil {
   let u = rng();
   for (const p of PERFILES) {
-    if (u < p.peso) return p.id;
-    u -= p.peso;
+    const peso = escenario.pesos[p.id];
+    if (u < peso) return p.id;
+    u -= peso;
   }
   return "orden";
 }
 
-export function verdadOculta(perfil: Perfil, k: number, rng: Rng): Verdad {
+// Con sesgoNivel = 1 se usa el número al azar tal cual (el escenario base no cambia).
+const nivelAzar = (u: number, escenario: Escenario): number => (escenario.sesgoNivel === 1 ? u : u ** escenario.sesgoNivel);
+
+export function verdadOculta(perfil: Perfil, k: number, rng: Rng, escenario: Escenario = ESCENARIO_BASE): Verdad {
   if (perfil === "orden" || perfil === "cansancio") {
-    const m = Math.floor(rng() * (k + 1));
+    const m = Math.floor(nivelAzar(rng(), escenario) * (k + 1));
     return { domina: Array.from({ length: k }, (_, h) => h < m), nivel: Array.from({ length: k }, (_, h) => (h < m ? 1 : 0)) };
   }
   if (perfil === "parcial") {
-    const nivel = Array.from({ length: k }, () => rng());
+    const nivel = Array.from({ length: k }, () => nivelAzar(rng(), escenario));
     return { domina: nivel.map((n) => n >= 0.5), nivel };
   }
-  const domina = Array.from({ length: k }, () => rng() < 0.5);
+  const domina = Array.from({ length: k }, () => rng() < escenario.pDominaSinOrden);
   return { domina, nivel: domina.map((d) => (d ? 1 : 0)) };
 }
 
 const sigmoide = (x: number): number => 1 / (1 + Math.exp(-x));
 
 // Probabilidad real de acertar esta pregunta, según el perfil.
-export function probabilidadAcierto(perfil: Perfil, verdad: Verdad, habilidad: number, p: Pregunta, indice: number): number {
-  const guess = p.formato === "numero" ? GUESS_ABIERTA_REAL : p.guess;
-  const slip = SLIP_REAL[p.dificultad];
+export function probabilidadAcierto(perfil: Perfil, verdad: Verdad, habilidad: number, p: Pregunta, indice: number,
+                                   escenario: Escenario = ESCENARIO_BASE): number {
+  const guess = p.formato === "numero" ? escenario.guessAbierta : p.guess;
+  const slip = escenario.slip[p.dificultad];
   const domina = verdad.domina[habilidad] ?? false;
   switch (perfil) {
     case "azar":
-      return p.formato === "numero" ? GUESS_ABIERTA_REAL : p.guess;
+      return guess;
     case "parcial":
       return guess + (1 - slip - guess) * sigmoide(12 * ((verdad.nivel[habilidad] ?? 0) - UMBRAL_PARCIAL[p.dificultad]));
     case "cansancio":
@@ -100,15 +150,16 @@ export interface TestSimulado {
 }
 
 // Igual que la app (services/clase.ts): banco con semilla, siguienteItem y responder.
-export function simularTest(test: DefinicionTest, perfil: Perfil, semilla: number): TestSimulado {
+export function simularTest(test: DefinicionTest, perfil: Perfil, semilla: number,
+                            escenario: Escenario = ESCENARIO_BASE): TestSimulado {
   const rng = flujo(semilla, "respuestas");
-  const verdad = verdadOculta(perfil, test.habilidades.length, flujo(semilla, "verdad"));
+  const verdad = verdadOculta(perfil, test.habilidades.length, flujo(semilla, "verdad"), escenario);
   const items = bancoDeTest(test, semilla).map((p) => itemDe(test, p));
-  let estado = iniciarTest({ k: test.habilidades.length, totalPreguntas: test.preguntas });
+  let estado = iniciarTest({ k: test.habilidades.length, totalPreguntas: escenario.preguntas ?? test.preguntas });
   const respuestas: RespuestaSimulada[] = [];
   for (let item = siguienteItem(estado, items); item !== null; item = siguienteItem(estado, items)) {
     const habilidad = item.requiere[0] ?? 0;
-    const acierto = rng() < probabilidadAcierto(perfil, verdad, habilidad, item.pregunta, estado.respuestas.length);
+    const acierto = rng() < probabilidadAcierto(perfil, verdad, habilidad, item.pregunta, estado.respuestas.length, escenario);
     respuestas.push({
       orden: estado.respuestas.length,
       habilidad,
@@ -149,14 +200,16 @@ export interface AlumnoSimulado {
   readonly tests: readonly TestSimulado[];
 }
 
-export function simularAlumno(indice: number, semilla: number = SEMILLA_DATASET): AlumnoSimulado {
+export function simularAlumno(indice: number, semilla: number = SEMILLA_DATASET,
+                              escenario: Escenario = ESCENARIO_BASE): AlumnoSimulado {
   const id = `S${String(indice).padStart(5, "0")}`;
   const rng = flujo(semilla, `alumno/${id}`);
-  const perfil = elegirPerfil(rng);
+  const perfil = elegirPerfil(rng, escenario);
   const conjunto = rng() < PROPORCION_PRUEBA ? "prueba" : "entrenamiento";
   const elegidos = new Set<number>();
   while (elegidos.size < TESTS_POR_ALUMNO) elegidos.add(Math.floor(rng() * TESTS_TEMA.length));
-  const tests = [...elegidos].map((t, j) => simularTest(TESTS_TEMA[t] as DefinicionTest, perfil, derivarSemilla(semilla, `alumno/${id}/test/${j}`)));
+  const tests = [...elegidos].map((t, j) =>
+    simularTest(TESTS_TEMA[t] as DefinicionTest, perfil, derivarSemilla(semilla, `alumno/${id}/test/${j}`), escenario));
   return { id, perfil, conjunto, tests };
 }
 

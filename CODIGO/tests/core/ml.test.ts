@@ -33,10 +33,26 @@ describe("modelo aprendido", () => {
     for (const e of FIXTURE) expect(Math.abs(probabilidadModelo(MODELO, e.x) - e.p)).toBeLessThan(1e-6);
   });
 
-  it("las características del modelo son las de la función compartida, en el mismo orden", () => {
-    expect(MODELO.caracteristicas).toEqual([...NOMBRES_CARACTERISTICAS]);
+  it("las características del modelo salen de la función compartida, sin repetir y en su orden", () => {
+    const todas: readonly string[] = NOMBRES_CARACTERISTICAS;
+    expect(MODELO.caracteristicas.length).toBeGreaterThan(0);
+    expect(MODELO.caracteristicas.every((c) => todas.includes(c))).toBe(true);
+    expect(MODELO.media).toHaveLength(MODELO.caracteristicas.length);
     expect(() => validarModelo({ ...MODELO, caracteristicas: ["otra"] })).toThrow();
+    expect(() => validarModelo({ ...MODELO, caracteristicas: [] })).toThrow();
     expect(() => validarModelo({ ...MODELO, capas: [] })).toThrow();
+  });
+
+  it("acepta un modelo con solo una parte de las características y usa las correctas", () => {
+    const todas: readonly string[] = NOMBRES_CARACTERISTICAS;
+    const soloRatio = validarModelo({ tipo: "logistica", caracteristicas: ["ratio"], media: [0.5], escala: [0.2],
+      capas: [{ pesos: [[10]], sesgos: [0], activacion: "logistica" }], umbral: 0.5 });
+    const x = todas.map(() => 0);
+    x[todas.indexOf("ratio")] = 0.5;
+    expect(probabilidadModelo(soloRatio, x)).toBeCloseTo(0.5, 12);
+    x[todas.indexOf("ratio")] = 0.9;
+    expect(probabilidadModelo(soloRatio, x)).toBeGreaterThan(0.99);
+    expect(() => validarModelo({ ...soloRatio, caracteristicas: ["ratio", "k"] })).toThrow(); // fuera de orden
   });
 
   it("las características se calculan igual que en el dataset (se vuelve a simular al alumno)", () => {
